@@ -41,9 +41,24 @@ No camera? Mouse and touch work too. The camera picture stays on your device.
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Webcam] --> B[21 hand points<br/>MediaPipe] --> C[Hand signs<br/>geometry and smoothing] --> D[Robot arm<br/>inverse kinematics] --> E[Game<br/>balance, wind, points] --> F[Canvas<br/>and sound]
+flowchart TD
+    A["<b>Webcam picture</b>"] --> B["<b>Hand tracking</b><br/>21 points on one hand"]
+    B --> D["<b>Position</b><br/>steadied by a<br/>One Euro filter"]
+    B --> E["<b>Pinch</b><br/>thumb and index<br/>close together"]
+    B --> F["<b>Hand sign</b><br/>which fingers<br/>are up"]
+    D --> G["<b>Robot arm</b><br/>inverse kinematics,<br/>limited joint speed"]
+    E --> H["<b>Gripper</b><br/>picks up<br/>or drops"]
+    F --> I["<b>Command</b><br/>menu, restart,<br/>undo, hint"]
+    G --> J["<b>Game rules</b><br/>landing, balance,<br/>wind, points"]
+    H --> J
+    I --> J
+    J --> K["<b>Picture</b><br/>Canvas"]
+    J --> L["<b>Sound</b><br/>Web Audio"]
+    K -. "you react" .-> A
 ```
+
+The hand is read whenever the camera has a new picture. The arm, the game and the drawing update with every screen frame,
+so everything moves smoothly even if the camera is slower.
 
 ## Technical skills
 
