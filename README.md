@@ -45,13 +45,19 @@ flowchart LR
     A[Webcam] --> B[21 hand points<br/>MediaPipe] --> C[Hand signs<br/>geometry and smoothing] --> D[Robot arm<br/>inverse kinematics] --> E[Game<br/>balance, wind, points] --> F[Canvas<br/>and sound]
 ```
 
-## Skills demonstrated
+## Technical skills
 
-- **Computer vision:** real-time hand tracking and sign recognition
-- **Robotics:** inverse kinematics, joint speed limits, gripper control
-- **Game physics:** balance from centres of mass, collapse, wind
-- **Audio:** music and effects generated in code, growing with the tower
-- **Web development:** no framework, no build step, works on phones, tested
+| Skill | How it is used here |
+|---|---|
+| **Computer vision** | MediaPipe finds 21 points on the hand in every webcam frame. The model runs in the browser through WebAssembly, on the GPU where possible. |
+| **Gesture recognition** | Finger geometry, scaled to the size of the hand, tells eight signs apart. Separate limits for closing and opening keep a pinch from flickering. |
+| **Signal processing** | A One Euro filter removes the shaking of the hand without adding noticeable delay. |
+| **Robotics** | Inverse kinematics turns the hand position into two joint angles. The joints have a speed limit, and the arm stops when the hand is lost. |
+| **Physics simulation** | The centre of mass is checked at every joint of the tower to decide whether it stands, wobbles or falls. |
+| **Audio programming** | The Web Audio API synthesises the music and effects live, in layers that follow the height of the tower. |
+| **JavaScript** | ES modules without a framework or build step, drawn on HTML Canvas, with the rules kept apart from camera and screen. |
+| **Testing** | Automated tests for the kinematics, game rules, hand signs and sounds, using the Node.js test runner. |
+| **Deployment** | Git, GitHub Pages, and a custom subdomain with DNS and HTTPS. |
 
 ## Built with
 
