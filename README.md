@@ -61,8 +61,16 @@ flowchart LR
 
 ## Built with
 
-JavaScript, HTML Canvas, Web Audio, [MediaPipe](https://ai.google.dev/edge/mediapipe) (WebAssembly), GitHub Pages, and
-Claude as AI assistant.
+| Area | Tools |
+|---|---|
+| Language | JavaScript (ES modules), HTML, CSS |
+| Hand tracking | [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe) with WebAssembly |
+| Camera | MediaDevices API (`getUserMedia`) |
+| Graphics | HTML Canvas, SVG |
+| Sound | Web Audio API |
+| Testing | Node.js test runner |
+| Hosting | Git, GitHub Pages, Cloudflare DNS |
+| AI assistant | Claude |
 
 <details>
 <summary>Run it yourself</summary>
