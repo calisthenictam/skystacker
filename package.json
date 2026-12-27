@@ -1,0 +1,1 @@
+{ "name": "skystacker", "private": true, "type": "module", "scripts": { "test": "node --test webtests/*.test.js", "start": "npx serve docs" } }

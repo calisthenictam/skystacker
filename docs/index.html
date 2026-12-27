@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyStacker: build a tower with your hand</title>
+<meta name="description" content="A brick game you play with your hand. Your webcam steers a robot arm: pinch to pick up, open to drop. Free, in the browser.">
+<meta name="theme-color" content="#24272d">
+<link rel="canonical" href="https://skystacker.talalalmeshal.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Game area"></canvas>
+<nav id="buttons" hidden>
+  <button id="b-undo">Undo</button><button id="b-hint">Hint</button><button id="b-restart">Restart</button><button id="b-menu">Menu</button>
+</nav>
+<main id="start">
+  <div class="card">
+    <h1>SkyStacker</h1>
+    <p>Remember stacking floors on an old mobile phone? This is that childhood game again, but now your hand is the crane. Pinch to pick up a floor, open your fingers to drop it.</p>
+    <button id="play-camera" class="primary">Play with my hand</button>
+    <button id="play-mouse">Play with mouse or touch</button>
+    <p id="message" role="status"></p>
+    <p class="small">Playing by hand needs a camera. The picture is used only on your device and is never sent or saved.</p>
+    <p class="small">Made by <a href="https://talalalmeshal.com/">Talal Al Meshal</a>. A fan-made tribute inspired by Tower Bloxx (2005), not connected with its makers.</p>
+  </div>
+</main>
+<p id="turn">Turn your phone sideways to play.</p>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
