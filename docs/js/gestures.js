@@ -1,4 +1,4 @@
-// Turns 21 hand landmarks into a cursor, a pinch and held signs. Same rules as the desktop version.
+// Turns 21 hand landmarks into a cursor, a pinch and held signs.
 export const ACTIVE_AREA = [0.18, 0.15, 0.82, 0.68];   // part of the camera picture that covers the play area
 export const PINCH_DOWN = 0.25, PINCH_UP = 0.38, PINCH_FRAMES = 2;
 export const HOLD = 0.55, LONG_HOLD = { three: 1.0, rock: 1.0 };

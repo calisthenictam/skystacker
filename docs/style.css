@@ -20,3 +20,4 @@ a { color: #8ec5ff; }
 #buttons { position: fixed; left: 12px; top: 44px; display: flex; flex-direction: column; gap: 6px; }
 #turn { display: none; position: fixed; inset: 0; margin: 0; place-items: center; padding: 24px; background: #24272d; font-size: 20px; text-align: center; }
 @media (orientation: portrait) and (max-width: 640px) { #turn { display: grid; } }
+#b-sound { position: fixed; right: 10px; bottom: 6px; min-height: 36px; padding: 5px 12px; font-size: 14px; }

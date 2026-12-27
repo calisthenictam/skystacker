@@ -77,7 +77,7 @@ test("the tower grows without a limit and stays within reach", () => {
   assert.ok(g.done); near(g.view, -g.sink, 0.01);
 });
 
-// Hands built from the same outline as in the Python tests.
+// Made-up hands, so the signs can be tested without a camera.
 const S = 0.22, MCP = { index: [-.3, -.95], middle: [-.05, -1], ring: [.18, -.93], pinky: [.4, -.8] };
 function hand(name) {
   const up = { open: Object.keys(MCP), one: ["index"], peace: ["index", "middle"], three: ["index", "middle", "ring"], rock: ["index", "pinky"], fist: [], thumb: [], pinch: ["middle", "ring", "pinky"] }[name];

@@ -3,6 +3,7 @@ import { Tracker } from "./tracker.js";
 import { LEVELS, PuzzleGame } from "./puzzle.js";
 import { TowerGame } from "./tower.js";
 import { View } from "./view.js";
+import { Sound } from "./sound.js";
 
 const $ = id => document.getElementById(id);
 const store = {     // storage can be blocked; the game works without it
@@ -45,6 +46,7 @@ export const app = {
   },
 };
 
+export const sound = new Sound();
 const view = new View($("game"));
 addEventListener("resize", () => view.resize());
 
@@ -76,6 +78,7 @@ addEventListener("keydown", e => {
   if (!app.running || e.ctrlKey || e.metaKey) return;
   const k = e.key.toLowerCase();
   if (k === "escape") app.openMenu();
+  else if (k === "s") switchSound();
   else if (app.mode === "menu") { if (k === "1") app.openTower(); if (k === "2") app.openLevel(0); }
   else if (k === "n") app.next();
   else if (k === "r") app.restart();
@@ -85,6 +88,12 @@ addEventListener("keydown", e => {
 for (const [id, act] of [["b-menu", () => app.openMenu()], ["b-restart", () => app.restart()],
   ["b-undo", () => app.game.undo?.()], ["b-hint", () => app.toggleHint()]]) $(id).addEventListener("click", act);
 
+// ---------- sound ----------
+const label = () => { $("b-sound").textContent = sound.on ? "Sound: on" : "Sound: off"; $("b-sound").setAttribute("aria-pressed", sound.on); };
+function switchSound() { sound.toggle(); label(); }
+$("b-sound").addEventListener("click", () => { switchSound(); $("b-sound").blur(); });
+label();
+
 // ---------- start ----------
 function begin(mouse) {
   app.useMouse = mouse;
@@ -92,6 +101,7 @@ function begin(mouse) {
   $("start").hidden = true;
 }
 $("play-camera").addEventListener("click", async () => {
+  sound.start();        // must happen right in the click
   $("play-camera").disabled = $("play-mouse").disabled = true;
   $("message").className = "";
   try {
@@ -105,7 +115,7 @@ $("play-camera").addEventListener("click", async () => {
   }
   $("play-camera").disabled = $("play-mouse").disabled = false;
 });
-$("play-mouse").addEventListener("click", () => begin(true));
+$("play-mouse").addEventListener("click", () => { sound.start(); begin(true); });
 app.tracker.onEnded = () => {
   app.running = false;
   app.tracker.stop();
@@ -124,7 +134,9 @@ function frame(now) {
     if (app.mode !== "menu") app.game.step(dt);
     if (app.mode === "tower" && app.game.score > app.best) { app.best = app.game.score; store.set(app.best); }
   }
+  if (app.running) sound.update(app.mode, app.game);
   view.paint(app, now / 1000);
+  $("b-sound").hidden = !app.running;
   $("buttons").hidden = !app.running || !app.useMouse || app.mode === "menu";
   $("b-undo").hidden = $("b-hint").hidden = app.mode !== "puzzle";
   requestAnimationFrame(frame);
